@@ -54,7 +54,7 @@ test("homepage cards, proposed prices, enquiry options, and old links render", (
   assert.equal([...home.matchAll(/class="card service-card"/g)].length, 6);
   assert.equal([...home.matchAll(/class="card case-card"/g)].length, 3);
   assert.equal([...home.matchAll(/class="card price-card"/g)].length, 6);
-  const portrait = "/images/IMG_3378.jpg";
+  const portrait = "/images/sarbada3.png";
   assert.ok(existsSync(join(output, portrait)));
   for (const html of [home, read("/about/")]) {
     assert.ok(html.includes(`<img class="founder-photo" src="${portrait}"`));
