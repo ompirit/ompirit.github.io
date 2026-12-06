@@ -31,7 +31,7 @@ The forms share one endpoint, so the scheduling fields are optional in the share
 
 ## Release
 
-- [ ] Run `BRIDGETOWN_ENV=production bin/bridgetown deploy` and `yarn test` locally with the pinned Ruby and Node 20.
+- [ ] Run `BRIDGETOWN_ENV=production bin/bridgetown deploy` and `yarn test` locally with Ruby 3.1 and Node 24.
 - [ ] Review the preview and complete the [SEO checklist](SEO_CHECKLIST.md).
 - [ ] Confirm GitHub Pages uses GitHub Actions and serves `www.ompirit.com` via HTTPS.
 - [ ] After explicit deployment and pricing approval, set the GitHub Actions repository variable `OMPIRIT_PRICING_APPROVED` to `true`. The workflow builds and tests main. Its Pages deployment job checks this variable.

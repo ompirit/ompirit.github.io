@@ -4,7 +4,7 @@ OmPirit’s founder-led Ruby on Rails, AWS and DevOps, and AI engineering servic
 
 ## Local development
 
-Use the Ruby version in `.ruby-version`, Node 20, and Yarn Classic.
+Use the Ruby version in `.ruby-version`, Node 24, and Yarn Classic. GitHub Actions selects the latest available Ruby 3.1 patch for its runner.
 
 ```sh
 bundle install
