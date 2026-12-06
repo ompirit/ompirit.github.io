@@ -54,7 +54,12 @@ test("homepage cards, proposed prices, enquiry options, and old links render", (
   assert.equal([...home.matchAll(/class="card service-card"/g)].length, 6);
   assert.equal([...home.matchAll(/class="card case-card"/g)].length, 3);
   assert.equal([...home.matchAll(/class="card price-card"/g)].length, 6);
-  assert.match(home, /\/images\/sarbada2\.jpg/);
+  const portrait = "/images/IMG_3378.jpg";
+  assert.ok(existsSync(join(output, portrait)));
+  for (const html of [home, read("/about/")]) {
+    assert.ok(html.includes(`<img class="founder-photo" src="${portrait}"`));
+    assert.ok(html.includes(`"image": "${origin}${portrait}"`));
+  }
   for (const fragment of ["top", "services", "case-study", "team", "process", "contact", "one", "two", "three", "four", "five"]) {
     assert.ok(home.includes(`id="${fragment}"`), fragment);
   }

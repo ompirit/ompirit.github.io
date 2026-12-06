@@ -6,7 +6,7 @@ description: Meet Sarbada Nanda Jaiswal, founder of OmPirit and a software engin
 intro: OmPirit Software Pvt. Ltd. is a founder-led engineering company based in Nepal. We work remotely with startups, SaaS teams, agencies, and international businesses.
 ---
 <div class="about-founder founder-grid">
-  <img class="founder-photo" src="{{ site.metadata.founder_image | relative_url }}" width="312" height="312" alt="Portrait of {{ site.metadata.founder | escape }}" decoding="async">
+  <img class="founder-photo" src="{{ site.metadata.founder_image | relative_url }}" width="{{ site.metadata.founder_image_width }}" height="{{ site.metadata.founder_image_height }}" alt="Portrait of {{ site.metadata.founder | escape }}" decoding="async">
   <div>
     <h2>{{ site.metadata.founder }}</h2>
     <p class="role">{{ site.metadata.founder_title }}</p>
