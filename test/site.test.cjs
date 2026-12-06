@@ -19,9 +19,12 @@ test("the generated sitemap lists unique pages with working navigation and metad
     assert.equal(parsed.origin, origin);
     return parsed.pathname;
   });
-  for (const required of ["/", "/about/", "/services/", "/case-studies/", "/contact/", "/consultation/", "/pricing/", "/blog/"]) {
+  const articles = ["/blog/legacy-rails-upgrade-checklist/", "/blog/aws-cost-review-saas/"];
+  for (const required of ["/", "/about/", "/services/", "/case-studies/", "/contact/", "/consultation/", "/pricing/", "/blog/", ...articles]) {
     assert.ok(routes.includes(required), required);
   }
+  const blog = read("/blog/");
+  for (const article of articles) assert.ok(blog.includes(`href="${article}"`), article);
   assert.equal(routes.filter((route) => /^\/services\/.+\/$/.test(route)).length, 6);
   assert.equal(routes.filter((route) => /^\/case-studies\/.+\/$/.test(route)).length, 3);
 
@@ -42,6 +45,7 @@ test("the generated sitemap lists unique pages with working navigation and metad
     const structuredData = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const types = structuredData["@graph"].map((node) => node["@type"]);
     assert.ok(types.includes("Organization") && types.includes("Person"), route);
+    if (route === "/") assert.ok(types.includes("WebSite"), route);
     if (/^\/services\/.+\/$/.test(route)) assert.ok(types.includes("Service"), route);
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/_bridgetown\/static\/[^"]+)"/g)) {
       assert.ok(existsSync(join(output, asset)), asset);

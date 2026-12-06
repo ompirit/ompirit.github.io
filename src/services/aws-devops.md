@@ -22,3 +22,9 @@ Review what you run, how it is configured, and what the application needs for av
 ## What an engagement can deliver
 
 An inventory and prioritized recommendations for cost, visibility, availability, and security. Your team gets the reasoning and trade-offs behind each recommendation. Start with an [AWS cost optimization audit](/pricing/#aws-audit) or scope implementation together.
+
+## Start with spend or deployment reliability
+
+For an unexpected AWS bill, an agreed billing period and read-only cost data help narrow the investigation to a service, usage type, or environment. For unreliable releases, share the current deployment workflow and a recent release that failed or needed manual intervention. Those two problems lead to different first steps, even when the application infrastructure is the same.
+
+Use this [AWS cost review checklist for SaaS teams](/blog/aws-cost-review-saas/) to prepare for a billing review.

@@ -22,3 +22,11 @@ Review framework versions, vulnerable or outdated dependencies, application stru
 ## What an engagement can deliver
 
 A risk-ranked upgrade plan, scoped implementation milestones, and verification before each release. You can begin with an audit or ask for help executing an existing modernization plan.
+
+## What a Rails upgrade plan should answer
+
+- Which Ruby, Rails, and gem versions are running in production, and which dependencies block the next upgrade?
+- Which flows should be tested before an upgrade, including authentication, billing, and background jobs?
+- Which code, schema, and job changes can be released and rolled back independently?
+
+See [how to plan a legacy Rails upgrade](/blog/legacy-rails-upgrade-checklist/) for a checklist you can use with your engineering team.

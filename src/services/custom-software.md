@@ -21,3 +21,7 @@ Clarify who will use the software, what they need to accomplish, and which depen
 ## What an engagement can deliver
 
 A scoped roadmap, agreed acceptance criteria, tested implementation, and documentation for handoff or continued support. Get a [custom quote](/pricing/#custom-software) based on your requirements.
+
+## Scope the first release of a SaaS MVP
+
+Describe one customer, one workflow, and how you will know it works. An installer tracking jobs, for example, might need to view assigned work, record progress, and notify a facility manager. Use that workflow to decide which roles, integrations, and reporting belong in the MVP. Bring any existing designs, data import requirements, or third-party APIs so the first release can be estimated around real constraints.

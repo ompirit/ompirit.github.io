@@ -22,3 +22,7 @@ Choose a task with a clear owner and known examples. Define what a good output l
 ## Engineering foundation and pilot scope
 
 The founder’s documented experience includes Rails backends, API integrations, cloud deployments, and production troubleshooting. The AI capabilities above are offered as new, scoped implementations. An [AI integration pilot](/pricing/#ai-pilot) evaluates one workflow with agreed examples and gives you a basis for deciding whether to invest in production rollout.
+
+## Integrate AI into an existing Rails application
+
+For a Rails SaaS product, a first integration might draft support replies or suggest a category for an incoming document. Decide whether a result needs to appear during a web request or can arrive from a background job, which records the integration can read, and where a person should approve the output. A pilot can compare the proposed workflow with the current manual process using a small set of approved examples.

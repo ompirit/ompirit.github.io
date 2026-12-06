@@ -22,3 +22,9 @@ Get hands-on help when your Rails product needs a new feature, a stronger backen
 ## What an engagement can deliver
 
 A scoped set of changes, tests for the behavior they protect, and a handoff covering the implementation and deployment. For an existing application with unclear priorities, start with a [Rails application audit](/pricing/#rails-audit).
+
+## Bring in a Rails consultant for a defined piece of work
+
+If your SaaS team has a feature stalled on backend work, bring the user workflow, known constraints, and acceptance criteria. For a slow workflow, bring one affected request or background job and explain how it affects customers. OmPirit can scope the work around that specific change and hand it back to your team with tests and release notes.
+
+If the main blocker is an old Ruby or Rails version, start with [legacy Rails modernization](/services/legacy-modernization/). For recurring defects and routine upgrades, see [Rails maintenance and production support](/services/maintenance-support/).
