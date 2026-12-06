@@ -30,7 +30,14 @@
       "image": {{ photo_url | jsonify }},
       "sameAs": [{{ metadata.linkedin | jsonify }}, {{ metadata.founder_github | jsonify }}],
       "worksFor": { "@id": {{ organization_id | jsonify }} }
-    }{% if page.layout == 'service' %},
+    }{% if page.layout == 'home' %},
+    {
+      "@type": "WebSite",
+      "@id": {{ home_url | append: '#website' | jsonify }},
+      "name": {{ metadata.title | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "publisher": { "@id": {{ organization_id | jsonify }} }
+    }{% elsif page.layout == 'service' %},
     {
       "@type": "Service",
       "@id": {{ canonical | append: '#service' | jsonify }},

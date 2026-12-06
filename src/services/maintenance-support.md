@@ -21,3 +21,9 @@ Coverage can include production troubleshooting, bug fixes, Ruby and dependency 
 | [Focused bug fixing](/pricing/#bug-fixing) | Investigation of one issue, findings, and a targeted patch or a follow-up estimate. | Agree the start date and communication window for the ticket before work begins. |
 
 Support is delivered during the contracted service window. Out-of-hours work, major upgrades, and larger features are scoped separately.
+
+## What to prepare for a Rails maintenance handover
+
+Identify the owner of the repository, hosting account, and deployment process. List recurring incidents, the alerts your team relies on, and when a backup was last restored in a test environment. That information helps scope an initial backlog and agree which work belongs in the monthly allocation.
+
+For a recurring issue with a clear reproduction, start with [focused troubleshooting](/pricing/#bug-fixing). For a backlog driven by aging Ruby, Rails, or gems, consider a [modernization audit](/services/legacy-modernization/).
