@@ -1,7 +1,7 @@
 <section class="section founder-section" id="team" aria-labelledby="founder-heading">
   <span id="three"></span>
   <div class="wrap founder-grid">
-    <img class="founder-photo" src="{{ metadata.founder_image | relative_url }}" width="312" height="312" alt="Portrait of {{ metadata.founder | escape }}" loading="lazy" decoding="async">
+    <img class="founder-photo" src="{{ metadata.founder_image | relative_url }}" width="{{ metadata.founder_image_width }}" height="{{ metadata.founder_image_height }}" alt="Portrait of {{ metadata.founder | escape }}" loading="lazy" decoding="async">
     <div>
       <h2 id="founder-heading">Work directly with the founder.</h2>
       <p class="founder-name">{{ metadata.founder }}<br><span>{{ metadata.founder_title }}</span></p>
