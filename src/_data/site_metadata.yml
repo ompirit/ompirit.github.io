@@ -1,9 +1,22 @@
-# Site settings
-title: Ompirit
-tagline: Product engineering for companies that need reliable delivery
-email: support@ompirit.com
-description: >-
-  Ompirit designs and builds web, mobile, UX, and DevOps solutions for growing
-  companies. Launch faster with a senior engineering partner focused on delivery,
-  speed, and measurable business outcomes.
+title: OmPirit
+legal_name: OmPirit Software Pvt. Ltd.
+description: Founder-led Ruby on Rails development, AWS and DevOps consulting, and AI integration for startups, SaaS teams, and international businesses.
+email: ompirit.sw@gmail.com
+phone: "+9779847259410"
+phone_display: "+977 9847259410"
 formspree_endpoint: https://formspree.io/f/xbdplkyo
+consultation_url: /consultation/
+founder: Sarbada Nanda Jaiswal
+founder_title: Founder & Lead Software Engineer
+founder_image: /images/sarbada2.jpg
+linkedin: https://www.linkedin.com/in/sarbada-nanda-jaiswal-6a461aba/
+founder_github: https://github.com/sarbada
+company_linkedin: https://np.linkedin.com/company/ompirit
+company_github: https://github.com/ompirit
+social_image: /images/social-cover.jpg
+social_image_alt: OmPirit Software wordmark with a blue wave on a dark background
+# Set these after the corresponding account and contact details are confirmed.
+whatsapp_url:
+google_site_verification:
+# Set to true if Formspree is configured to present a hosted CAPTCHA challenge.
+formspree_native_submission: false

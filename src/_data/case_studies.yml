@@ -1,0 +1,20 @@
+- slug: surgical-video-streaming
+  title: Live video streaming infrastructure
+  context: Prior professional experience
+  category: Healthcare technology
+  summary: Backend and DevOps ownership for a live healthcare video product, including production troubleshooting and deployment support.
+  stack: Live video streaming · AWS · DevOps
+- slug: application-architecture-and-testing
+  title: Application architecture and test coverage
+  context: Prior professional experience
+  category: Product engineering
+  summary: Product delivery, architecture improvements, and expanded automated testing during a senior engineering role.
+  stack: Ruby on Rails · React · RSpec · Capybara
+- slug: orderero-mobile-design
+  title: Orderero mobile product design
+  context: OmPirit portfolio
+  category: Mobile product design
+  summary: A mobile interface concept for bringing suppliers, installers, and facility managers into one workflow.
+  stack: Mobile interface design
+  image: /images/iphone1.png
+  image_alt: Orderero mobile product listing screen

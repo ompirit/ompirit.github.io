@@ -1,0 +1,28 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Your Ruby on Rails, Cloud &amp; AI Engineering Partner</p>
+      <h1>We Build, Rescue and Scale Your Software.</h1>
+      <p class="lede">OmPirit helps startups, SaaS companies, and international teams rescue and modernize Rails applications, optimize AWS spend, and integrate AI into their products and workflows.</p>
+      <div class="actions">
+        {% render "consultation", metadata: metadata %}
+        <a class="button button-outline" href="{{ '/services/' | relative_url }}">Explore our services <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="{{ '/images/brand-wave.webp' | relative_url }}" class="hero-wave" alt="" width="960" height="178" fetchpriority="high">
+      <ul class="hero-offerings" aria-label="Engineering specialities">
+        <li><a href="{{ '/services/legacy-modernization/' | relative_url }}"><span class="service-icon" aria-hidden="true">&lt;/&gt;</span><span><strong>Rails rescue &amp; maintenance</strong><small>Bug fixes, upgrades, and performance</small></span><span class="offering-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/services/aws-devops/' | relative_url }}"><span class="service-icon" aria-hidden="true">☁</span><span><strong>AWS &amp; DevOps</strong><small>Infrastructure as code, CI/CD, and cost</small></span><span class="offering-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/services/ai-automation/' | relative_url }}"><span class="service-icon" aria-hidden="true">✦</span><span><strong>AI integration</strong><small>Agents, automation, and LLM features</small></span><span class="offering-arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="hero-facts">
+      <li><strong>11+</strong> years of engineering experience</li>
+      <li>Founder-led engineering</li>
+      <li>Remote collaboration worldwide</li>
+    </ul>
+  </div>
+</section>

@@ -1,7 +1,22 @@
 ---
 layout: default
 ---
-
-<h1>{{ data.title }}</h1>
-
+{% render "hero", metadata: site.metadata %}
+{% render "services", services: site.data.services %}
 {{ content }}
+{% render "recent_work", studies: site.data.case_studies %}
+{% render "work_with_future", metadata: site.metadata %}
+{% render "core_team", metadata: site.metadata %}
+<section class="section home-contact" id="contact" aria-labelledby="home-contact-heading">
+  <span id="five"></span>
+  <div class="wrap home-contact-inner">
+    <div>
+      <h2 id="home-contact-heading">Let’s solve your next engineering challenge.</h2>
+      <p>Rescue a Rails application, reduce cloud costs, ship a new feature, or put AI to work in your product.</p>
+    </div>
+    <div class="actions">
+      {% render "consultation", metadata: site.metadata, label: "Schedule a free consultation" %}
+      <a class="button button-outline" href="{{ '/contact/' | relative_url }}">Send an enquiry</a>
+    </div>
+  </div>
+</section>

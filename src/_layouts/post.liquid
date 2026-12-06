@@ -1,7 +1,5 @@
 ---
-layout: default
+layout: page
 ---
-
-<h1>{{ data.title }}</h1>
-
+<p class="post-meta"><time datetime="{{ data.date | date: '%Y-%m-%d' }}">{{ data.date | date: "%B %e, %Y" }}</time>{% if data.categories.size > 0 %} · {{ data.categories | join: ', ' }}{% endif %}</p>
 {{ content }}

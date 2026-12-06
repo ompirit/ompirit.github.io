@@ -28,12 +28,16 @@ jobs:
           BRIDGETOWN_ENV: production
         run: bin/bridgetown deploy
 
+      - name: Verify generated site
+        run: yarn test
+
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./output
 
   deploy:
+    if: ${{ vars.OMPIRIT_PRICING_APPROVED == 'true' }}
     needs: build
 
     permissions:

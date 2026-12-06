@@ -1,0 +1,56 @@
+currency: USD
+packages:
+  - id: rails-audit
+    name: Ruby on Rails application audit
+    price: "$199"
+    scope: Review one Rails codebase and its dependencies, tests, deployment, and obvious performance risks.
+    deliverables: Prioritized findings and a recommended modernization or maintenance plan.
+    exclusions: Implementation, penetration testing, and multi-application reviews.
+  - id: bug-fixing
+    name: Bug fixing and troubleshooting
+    price: "$150"
+    scope: Investigate one reproducible issue with agreed repository, environment, and log access.
+    deliverables: Diagnosis and a targeted patch with verification when the issue fits the scope, or a follow-up estimate.
+    exclusions: Broad refactoring, emergency on-call coverage, and unrelated defects.
+  - id: aws-audit
+    name: AWS cost optimization audit
+    price: "$299"
+    scope: Review billing and resource usage for one AWS account and an agreed environment with read-only access.
+    deliverables: Prioritized cost opportunities, relevant reliability trade-offs, and suggested next steps.
+    exclusions: Implementing infrastructure changes, provider charges, and multi-account reviews.
+  - id: ai-pilot
+    name: AI integration pilot
+    price: "$499"
+    scope: Prototype one agreed AI workflow with representative, approved sample data.
+    deliverables: A prototype, evaluation against agreed examples, and a scope recommendation for production.
+    exclusions: Production deployment, model or API fees, data cleanup, and ongoing monitoring.
+  - id: monthly-maintenance
+    name: Monthly application maintenance
+    price: "$499"
+    period: month
+    scope: A capped monthly allocation for one application with an agreed maintenance backlog and support window.
+    deliverables: Agreed checks and fixes, a shared backlog, and a monthly work summary.
+    exclusions: Out-of-hours incidents, major upgrades, and work beyond the agreed allocation.
+  - id: engineering-partnership
+    name: Dedicated engineering partnership
+    price: "$1,500"
+    period: month
+    scope: A reserved monthly allocation of founder-led engineering time for agreed roadmap and operations work.
+    deliverables: A prioritized delivery plan, regular progress updates, and tested changes within reserved capacity.
+    exclusions: Full-time staffing, unlimited hours, on-call coverage, and third-party charges.
+  - id: custom-software
+    name: Custom software development
+    scope: Define a new application, integration, or MVP with agreed requirements and milestones.
+    deliverables: An implementation proposal, milestone deliverables, and a handoff as specified in the agreement.
+    exclusions: Hosting, subscriptions, and ongoing support unless included in the proposal.
+engagements:
+  - name: Fixed-price project
+    description: Work toward agreed requirements, deliverables, and acceptance criteria under a scoped quote.
+  - name: Hourly engineering support
+    description: Book senior time for troubleshooting, development, or technical consultation as needs arise.
+  - name: Monthly maintenance
+    description: Set aside recurring hours for routine upkeep, fixes, and a prioritized support backlog.
+  - name: Dedicated engineering partnership
+    description: Reserve consistent senior capacity for roadmap work, releases, and production support.
+  - name: Paid pilot engagement
+    description: Test one collaboration or technical idea before committing to a larger project.

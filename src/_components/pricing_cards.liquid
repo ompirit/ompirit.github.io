@@ -1,0 +1,26 @@
+<div class="card-grid pricing-grid">
+  {% for package in pricing.packages %}
+    {% if compact and package.id == 'custom-software' %}{% continue %}{% endif %}
+    <article class="card price-card" id="{% unless compact %}{{ package.id }}{% else %}home-{{ package.id }}{% endunless %}">
+      {% if compact %}<h3>{% else %}<h2>{% endif %}
+        {{ package.name }}
+      {% if compact %}</h3>{% else %}</h2>{% endif %}
+      {% if package.price %}
+        <p class="price"><span class="price-prefix">From</span> <strong>{{ package.price }}</strong>{% if package.period %}<span class="price-period"> / {{ package.period }}</span>{% endif %} <span class="price-currency">{{ pricing.currency }}</span></p>
+      {% else %}
+        <p class="price"><strong class="quote-price">Request a quote</strong></p>
+      {% endif %}
+      <p>{{ package.scope }}</p>
+      {% if compact %}
+        <a class="text-link" href="{{ '/pricing/' | relative_url }}#{{ package.id }}">Package details <span aria-hidden="true">↗</span></a>
+      {% else %}
+        <dl class="package-details">
+          <dt>Deliverables</dt><dd>{{ package.deliverables }}</dd>
+          <dt>Exclusions</dt><dd>{{ package.exclusions }}</dd>
+        </dl>
+        <a class="button button-outline" href="{{ '/contact/' | relative_url }}?service={{ package.id }}" data-track="service_enquiry" aria-label="Enquire about {{ package.name | escape }}">Enquire about this package <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </article>
+  {% endfor %}
+</div>
+<p class="pricing-note">Proposed starting prices in {{ pricing.currency }}. OmPirit confirms final scope and pricing after reviewing the project’s complexity and requirements.</p>

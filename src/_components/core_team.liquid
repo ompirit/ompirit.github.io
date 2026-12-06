@@ -1,56 +1,13 @@
-<section id="team" class="homepage-section" aria-labelledby="team-title">
-  <div class="section-header">
-    <p class="section-kicker">ABOUT OMPIRIT</p>
-    <h2 id="team-title" class="section-title">Direct access to the engineer doing the work</h2>
-    <p class="section-summary">
-      I am Sarbada Nanda Jaiswal, founder of Ompirit. I work across application development, architecture, testing, deployment, and technical planning with a practical delivery mindset.
-    </p>
-  </div>
-
-  <div class="founder-grid">
-    <article class="founder-card founder-profile-card">
-      <img src="{{ '/images/sarbada2.jpg' | relative_url }}" class="team-photo" alt="Portrait of Sarbada Nandan Jaiswal" />
-      <div class="team-card-body">
-        <h3>Sarbada Nandan Jaiswal</h3>
-        <p>Founder and Senior Engineer</p>
-        <p class="founder-intro">
-          Based in Birgunj, Nepal, with experience across Ruby on Rails, React integration, AWS, DigitalOcean, PostgreSQL, and cloud delivery workflows.
-        </p>
-        <div class="team-socials">
-          <a href="https://twitter.com/SARBADAJ" class="social-icon" aria-label="Sarbada on Twitter"><ion-icon name="logo-twitter"></ion-icon></a>
-          <a href="https://www.linkedin.com/in/sarbada-nanda-jaiswal-6a461aba/" class="social-icon" aria-label="Sarbada on LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a>
-        </div>
-      </div>
-    </article>
-
-    <div class="founder-details">
-      <article class="team-card founder-detail-card">
-        <div class="team-card-body">
-          <h3>What I bring</h3>
-          <ul class="founder-points">
-            <li>More than 10 years of experience delivering web products and backend systems.</li>
-            <li>Strong Ruby on Rails foundation with frontend support across React, Vue, JavaScript, HTML, and CSS.</li>
-            <li>DevOps and infrastructure experience across AWS, DigitalOcean, Heroku, and Terraform-based workflows.</li>
-            <li>Hands-on delivery across testing, debugging, architecture improvements, feature work, and mentoring.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="team-card founder-detail-card">
-        <div class="team-card-body">
-          <h3>Core strengths</h3>
-          <div class="founder-skill-list" aria-label="Core strengths">
-            <span>Rails development</span>
-            <span>API and backend systems</span>
-            <span>React integration</span>
-            <span>AWS and cloud deployment</span>
-            <span>Terraform and IaC</span>
-            <span>RSpec and Capybara</span>
-            <span>Technical estimation</span>
-            <span>Team coordination</span>
-          </div>
-        </div>
-      </article>
+<section class="section founder-section" id="team" aria-labelledby="founder-heading">
+  <span id="three"></span>
+  <div class="wrap founder-grid">
+    <img class="founder-photo" src="{{ metadata.founder_image | relative_url }}" width="312" height="312" alt="Portrait of {{ metadata.founder | escape }}" loading="lazy" decoding="async">
+    <div>
+      <h2 id="founder-heading">Work directly with the founder.</h2>
+      <p class="founder-name">{{ metadata.founder }}<br><span>{{ metadata.founder_title }}</span></p>
+      <p>I bring 11+ years of professional engineering experience across Ruby on Rails, backend architecture, AWS, and DevOps. I help teams modernize applications, optimize infrastructure, and integrate AI. You work directly with me throughout the engagement.</p>
+      {% render "founder_links", metadata: metadata %}
+      {% render "consultation", metadata: metadata, label: "Talk directly with our founder", style: "button button-outline" %}
     </div>
   </div>
 </section>

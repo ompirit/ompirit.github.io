@@ -1,5 +1,27 @@
-<footer class="footer1">
-  <div class="footer2">
-    <p class="pp1">Copyright {{ "now" | date: "%Y" }}. All rights reserved by Ompirit.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-layout">
+      <div class="footer-brand">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <img src="{{ '/images/ompirit-wordmark.webp' | relative_url }}" width="148" height="25" alt="OmPirit">
+        </a>
+        <p>Founder-led software engineering in Nepal, working with teams worldwide.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          {% for link in links %}
+            {% unless link.url == '/' %}
+              <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:{{ metadata.email | escape }}">{{ metadata.email }}</a>
+        <a href="{{ metadata.company_linkedin | escape }}">OmPirit on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="{{ metadata.company_github | escape }}">OmPirit on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="footer-legal">© {{ "now" | date: "%Y" }} {{ metadata.legal_name }}</p>
   </div>
 </footer>

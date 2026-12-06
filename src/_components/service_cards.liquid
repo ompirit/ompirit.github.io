@@ -1,0 +1,10 @@
+<div class="card-grid service-grid">
+  {% for service in services %}
+    <article class="card service-card">
+      <span class="service-icon" aria-hidden="true">{{ service.icon | escape }}</span>
+      <h3><a href="{{ '/services/' | append: service.slug | append: '/' | relative_url }}">{{ service.title }}</a></h3>
+      <p>{{ service.description }}</p>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>{{ data.title | escape }} | OmPirit</title>
+  <link rel="canonical" href="{{ data.redirect_to | absolute_url | escape }}">
+  <meta http-equiv="refresh" content="0; url={{ data.redirect_to | relative_url | escape }}">
+</head>
+<body>
+  <main>
+    <h1>{{ data.title | escape }}</h1>
+    <p><a href="{{ data.redirect_to | relative_url | escape }}">Continue to the OmPirit blog</a>.</p>
+  </main>
+</body>
+</html>

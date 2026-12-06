@@ -1,0 +1,68 @@
+<form class="contact-form" action="{{ metadata.formspree_endpoint | escape }}" method="post"
+  data-contact-form{% if consultation %} data-contact-kind="consultation"{% endif %} data-contact-email="{{ metadata.email | escape }}"{% if metadata.formspree_native_submission %} data-native-submission{% endif %}
+  aria-describedby="form-privacy">
+  <p class="form-feedback" id="enquiry-feedback" data-contact-feedback role="status" aria-live="polite"></p>
+  <div class="form-row">
+    <label for="enquiry-name">Name <span>(required)</span></label>
+    <input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+  </div>
+  <div class="form-row">
+    <label for="enquiry-email">Business email <span>(required)</span></label>
+    <input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  </div>
+  {% if consultation %}
+    <input name="service" type="hidden" value="consultation">
+    <div class="form-row">
+      <label for="enquiry-timezone">Time zone <span>(required)</span></label>
+      <input id="enquiry-timezone" name="timezone" type="text" maxlength="80" placeholder="e.g. Eastern Time or UTC+5:45" required>
+    </div>
+    <div class="form-row">
+      <label for="enquiry-availability">Preferred dates and times <span>(required)</span></label>
+      <input id="enquiry-availability" name="availability" type="text" maxlength="300" placeholder="e.g. Tuesday or Thursday, 10 am–noon" required>
+    </div>
+  {% else %}
+    <div class="form-row form-wide">
+      <label for="enquiry-company">Company</label>
+      <input id="enquiry-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+    <div class="form-row">
+      <label for="enquiry-service">Required service <span>(required)</span></label>
+      <select id="enquiry-service" name="service" required data-service-select>
+        <option value="">Select a service</option>
+        <optgroup label="Services">
+          {% for service in services %}
+            <option value="{{ service.slug }}">{{ service.title }}</option>
+          {% endfor %}
+        </optgroup>
+        <optgroup label="Packages">
+          {% for package in packages %}
+            {% unless package.id == 'custom-software' %}
+              <option value="{{ package.id }}">{{ package.name }}</option>
+            {% endunless %}
+          {% endfor %}
+        </optgroup>
+        <option value="unsure">I’m not sure yet</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="enquiry-budget">Estimated budget (USD)</label>
+      <select id="enquiry-budget" name="budget">
+        <option value="">Select a range</option>
+        <option>Under $500</option>
+        <option>$500–$1,499</option>
+        <option>$1,500–$4,999</option>
+        <option>$5,000–$14,999</option>
+        <option>$15,000 or more</option>
+        <option>Still deciding</option>
+      </select>
+    </div>
+  {% endif %}
+  <div class="form-row form-wide">
+    <label for="enquiry-message">{% if consultation %}What would you like to discuss?{% else %}Project description{% endif %} <span>(required)</span></label>
+    <textarea id="enquiry-message" name="message" rows="6" maxlength="5000" required aria-describedby="form-privacy"></textarea>
+  </div>
+  <div hidden><label for="company-website">Leave this field blank</label><input id="company-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+  <input name="subject" type="hidden" value="{% if consultation %}Free 30-minute consultation request{% else %}Project enquiry from OmPirit.com{% endif %}">
+  <p class="form-note form-wide" id="form-privacy">Formspree processes your request so OmPirit can reply. Leave out passwords and sensitive information.</p>
+  <div class="form-wide"><button type="submit" class="button button-primary">{% if consultation %}Request a consultation{% else %}Send enquiry{% endif %} <span aria-hidden="true">↗</span></button></div>
+</form>

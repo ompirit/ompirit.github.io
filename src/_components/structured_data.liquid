@@ -1,0 +1,44 @@
+{%- assign home_url = '/' | absolute_url -%}
+{%- assign organization_id = home_url | append: '#organization' -%}
+{%- assign founder_id = home_url | append: '#founder' -%}
+{%- assign founder_url = '/about/' | absolute_url -%}
+{%- assign logo_url = '/images/om19.png' | absolute_url -%}
+{%- assign photo_url = metadata.founder_image | absolute_url -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ organization_id | jsonify }},
+      "name": {{ metadata.title | jsonify }},
+      "legalName": {{ metadata.legal_name | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "logo": {{ logo_url | jsonify }},
+      "email": {{ metadata.email | jsonify }},
+      "telephone": {{ metadata.phone | jsonify }},
+      "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+      "sameAs": [{{ metadata.company_linkedin | jsonify }}, {{ metadata.company_github | jsonify }}],
+      "founder": { "@id": {{ founder_id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ founder_id | jsonify }},
+      "name": {{ metadata.founder | jsonify }},
+      "jobTitle": {{ metadata.founder_title | jsonify }},
+      "url": {{ founder_url | jsonify }},
+      "image": {{ photo_url | jsonify }},
+      "sameAs": [{{ metadata.linkedin | jsonify }}, {{ metadata.founder_github | jsonify }}],
+      "worksFor": { "@id": {{ organization_id | jsonify }} }
+    }{% if page.layout == 'service' %},
+    {
+      "@type": "Service",
+      "@id": {{ canonical | append: '#service' | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "provider": { "@id": {{ organization_id | jsonify }} }
+    }{% endif %}
+  ]
+}
+</script>

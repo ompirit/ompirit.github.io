@@ -1,0 +1,17 @@
+<div class="card-grid case-grid">
+  {% for study in studies %}
+    {% assign study_url = '/case-studies/' | append: study.slug | append: '/' | relative_url %}
+    <article class="card case-card">
+      {% if study.image and show_images %}
+        <div class="case-card-image"><img src="{{ study.image | relative_url }}" alt="{{ study.image_alt | escape }}" width="179" height="371" loading="lazy" decoding="async"></div>
+      {% endif %}
+      <div class="case-card-body">
+        <p class="case-context">{{ study.context }} <span aria-hidden="true">·</span> {{ study.category }}</p>
+        <h3><a href="{{ study_url }}">{{ study.title }}</a></h3>
+        <p>{{ study.summary }}</p>
+        <p class="case-stack">{{ study.stack }}</p>
+        <a class="text-link" href="{{ study_url }}" aria-label="Read case study about {{ study.title | escape }}">Read case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  {% endfor %}
+</div>

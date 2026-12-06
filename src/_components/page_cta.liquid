@@ -1,0 +1,13 @@
+<section class="bottom-cta">
+  <div class="wrap bottom-cta-inner">
+    <div>
+      <h2>{{ title | default: 'Let’s solve your next engineering challenge.' }}</h2>
+      <p>{{ copy | default: 'Tell us what you need to build, stabilize, or improve.' }}</p>
+    </div>
+    {% if url %}
+      <a href="{{ url | relative_url | escape }}" class="button button-primary" data-track="service_enquiry">{{ label }} <span aria-hidden="true">↗</span></a>
+    {% else %}
+      {% render "consultation", metadata: metadata, label: label %}
+    {% endif %}
+  </div>
+</section>

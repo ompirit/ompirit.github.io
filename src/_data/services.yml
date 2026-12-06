@@ -1,0 +1,24 @@
+- slug: ruby-on-rails
+  title: Ruby on Rails Development
+  icon: "</>"
+  description: Ship features, improve performance, and build Rails applications and APIs that your team can maintain.
+- slug: legacy-modernization
+  title: Legacy Application Modernization
+  icon: "↻"
+  description: Upgrade Ruby and Rails, reduce technical debt, and stabilize business-critical code in manageable releases.
+- slug: aws-devops
+  title: AWS & DevOps Engineering
+  icon: "☁"
+  description: Reduce unnecessary AWS spend and make releases repeatable with Terraform, CI/CD, and better monitoring.
+- slug: ai-automation
+  title: AI Integration & Automation
+  icon: "✦"
+  description: Bring AI agents, LLM features, and workflow automation into existing products with human review and clear evaluation.
+- slug: maintenance-support
+  title: Software Maintenance & Support
+  icon: "+"
+  description: Get help with production bugs, security updates, backup checks, and the small features that keep your product useful.
+- slug: custom-software
+  title: Custom Software Development
+  icon: "◇"
+  description: Build SaaS products, internal tools, and integrations around the way your business works.

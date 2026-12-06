@@ -1,7 +1,26 @@
 ---
 layout: default
 ---
-
-<h1>{{ data.title }}</h1>
-
-{{ content }}
+<header class="page-hero">
+  <div class="wrap">
+    {% assign parent_url = data.parent_url %}
+    {% assign parent_title = data.parent_title %}
+    {% case data.layout %}
+      {% when 'service' %}{% assign parent_url = '/services/' %}{% assign parent_title = 'All services' %}
+      {% when 'case-study' %}{% assign parent_url = '/case-studies/' %}{% assign parent_title = 'All case studies' %}
+      {% when 'post' %}{% assign parent_url = '/blog/' %}{% assign parent_title = 'Blog' %}
+    {% endcase %}
+    {% if parent_url %}
+      <a class="back-link" href="{{ parent_url | relative_url }}"><span aria-hidden="true">←</span> {{ parent_title }}</a>
+    {% endif %}
+    <h1>{{ data.title }}</h1>
+    {% if data.intro %}<p class="lede">{{ data.intro }}</p>{% endif %}
+    {% if data.hero_cta %}<a class="button button-primary" href="{{ data.cta_url | relative_url | escape }}" data-track="service_enquiry">{{ data.hero_cta }} <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</header>
+<div class="wrap page-content{% if data.prose or parent_url %} prose{% endif %}">
+  {{ content }}
+</div>
+{% unless data.hide_cta %}
+  {% render "page_cta", metadata: site.metadata, title: data.cta_title, copy: data.cta_copy, label: data.cta_label, url: data.cta_url %}
+{% endunless %}

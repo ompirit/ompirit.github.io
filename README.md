@@ -1,87 +1,48 @@
-# Bridgetown Website README
+# OmPirit
 
-Welcome to your new Bridgetown website! You can update this README file to provide additional context and setup information for yourself or other contributors.
+OmPirit’s founder-led Ruby on Rails, AWS and DevOps, and AI engineering services site. The repository uses Bridgetown 1.3 with Liquid and Markdown, esbuild, and GitHub Pages.
 
-## Table of Contents
+## Local development
 
-- [Prerequisites](#prerequisites)
-- [Install](#install)
-- [Development](#development)
-- [Commands](#commands)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-
-## Prerequisites
-
-- [GCC](https://gcc.gnu.org/install/)
-- [Make](https://www.gnu.org/software/make/)
-- [Ruby](https://www.ruby-lang.org/en/downloads/)
-  - `>= 2.7`
-- [Bridgetown Gem](https://rubygems.org/gems/bridgetown)
-  - `gem install bridgetown -N`
-- [Node](https://nodejs.org)
-  - `>= 12`
-- [Yarn](https://yarnpkg.com)
-
-## Install
+Use the Ruby version in `.ruby-version`, Node 20, and Yarn Classic.
 
 ```sh
-cd bridgetown-site-folder
-bundle install && yarn install
-```
-> Learn more: [Bridgetown Getting Started Documentation](https://www.bridgetownrb.com/docs/).
-
-## Development
-
-To start your site in development mode, run `bin/bridgetown start` and navigate to [localhost:4000](https://localhost:4000/)!
-
-Use a [theme](https://github.com/topics/bridgetown-theme) or add some [plugins](https://www.bridgetownrb.com/plugins/) to get started quickly.
-
-### Commands
-
-```sh
-# running locally
+bundle install
+yarn install --frozen-lockfile
 bin/bridgetown start
-
-# build & deploy to production
-bin/bridgetown deploy
-
-# load the site up within a Ruby console (IRB)
-bin/bridgetown console
 ```
 
-> Learn more: [Bridgetown CLI Documentation](https://www.bridgetownrb.com/docs/command-line-usage)
+Open [localhost:4000](http://localhost:4000/).
 
-## Deployment
+## Production build and checks
 
-You can deploy Bridgetown sites on hosts like Render or Vercel as well as traditional web servers by simply building and copying the output folder to your HTML root.
-
-> Read the [Bridgetown Deployment Documentation](https://www.bridgetownrb.com/docs/deployment) for more information.
-
-### GitHub Pages Contact Form
-
-This site is configured to use Formspree for the contact form when deployed as a static site on GitHub Pages.
-
-1. Create a form in Formspree.
-2. Copy the endpoint URL. It will look like `https://formspree.io/f/abcxyzpd`.
-3. Open [src/_data/site_metadata.yml](/Users/sarbadajaiswal/development/ompiritSoftwarePvtLtd/ompiritHtml/ompirit/src/_data/site_metadata.yml).
-4. Replace:
-
-```yml
-formspree_endpoint: https://formspree.io/f/your-form-id
+```sh
+BRIDGETOWN_ENV=production bin/bridgetown deploy
+yarn test
 ```
 
-with your real Formspree endpoint.
+Bridgetown’s `deploy` command in this repository builds the static files in `output/`. GitHub Actions separately publishes the build when authorized. See the [deployment checklist](DEPLOYMENT_CHECKLIST.md).
 
-After that, push the code to GitHub and the contact form will work on the live static site.
+## Edit content and settings
 
-## Contributing
+| Content | Location |
+| --- | --- |
+| Home, About, Blog, Contact | `src/index.md`, `src/about.md`, `src/blog.md`, `src/contact.md` |
+| Service cards and service pages | `src/_data/services.yml`, `src/services/` |
+| Case study cards and full write-ups | `src/_data/case_studies.yml`, `src/case-studies/` |
+| Prices, scope, and engagement models | `src/_data/pricing.yml` |
+| Business contact details, booking, social links, and Search Console token | `src/_data/site_metadata.yml` |
+| Navigation and shared presentation | `src/_data/navigation.yml`, `src/_components/`, `src/_layouts/` |
+| Canonical production domain | `bridgetown.config.yml` |
 
-If repo is on GitHub:
+Consultation buttons open `/consultation/`, where visitors submit availability and a time zone. Formspree processes the request using the existing endpoint, and OmPirit confirms the time by email. Set `consultation_url` to an approved booking URL if one becomes available. The deployment checklist includes the settings and acceptance tests for server-side validation, spam protection, and email delivery.
 
-1. Fork it
-2. Clone the fork using `git clone` to your local development machine.
-3. Create your feature branch (`git checkout -b my-new-feature`)
-4. Commit your changes (`git commit -am 'Add some feature'`)
-5. Push to the branch (`git push origin my-new-feature`)
-6. Create a new Pull Request
+## Blog
+
+Add completed Markdown articles to `src/_posts/` using `YYYY-MM-DD-slug.md`. Give each article a unique `title` and `description`, set `layout: post`, and choose categories from `src/_data/blog.yml`. The blog index and sitemap use the Bridgetown collection. Planned topics include AWS cost reviews, Rails upgrades and performance, AI integration in Rails, startup testing, reliable CI/CD, fractional senior engineering, and agent-assisted business workflows.
+
+## Analytics integration
+
+The frontend emits `ompirit:analytics` browser events for `consultation_click`, `contact_form_submission`, `service_enquiry`, `pricing_visit`, `whatsapp_click` when configured, `case_study_visit`, and `acquisition_source`. Event details include the page path and, for acquisition, a bounded `utm_source` and the external referrer hostname when available. Contact conversion fires after Formspree confirms an AJAX submission. Use the Formspree submission record when hosted CAPTCHA is configured for native form submission.
+
+An approved adapter can subscribe before the site bundle runs. Configure applicable consent before an approved adapter transmits events.
