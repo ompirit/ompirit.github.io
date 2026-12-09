@@ -2,7 +2,8 @@
 {%- capture full_title -%}{{ page_title }} | {{ metadata.title }}{%- endcapture -%}
 {%- assign description = page.description | default: metadata.description -%}
 {%- assign canonical = page.canonical_path | default: resource.relative_url | absolute_url -%}
-{%- assign social_image = metadata.social_image | absolute_url -%}
+{%- assign social_image = page.social_image | default: metadata.social_image | absolute_url -%}
+{%- assign social_image_alt = page.social_image_alt | default: metadata.social_image_alt -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ full_title | escape }}</title>
@@ -17,9 +18,9 @@
 <meta property="og:image" content="{{ social_image | escape }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ metadata.social_image_alt | escape }}">
+<meta property="og:image:alt" content="{{ social_image_alt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="{{ metadata.social_image_alt | escape }}">
+<meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {% if metadata.google_site_verification %}
 <meta name="google-site-verification" content="{{ metadata.google_site_verification | escape }}">
